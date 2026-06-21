@@ -1,0 +1,6 @@
+#!/bin/sh
+# Stop wine-proton service
+
+pkill -f wine-server 2>/dev/null || true
+wineserver -k 2>/dev/null || true
+exit 0

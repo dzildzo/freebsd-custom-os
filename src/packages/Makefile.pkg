@@ -1,0 +1,23 @@
+# Lightweight packages for Legacy FreeBSD
+# Optimized for Intel i3 M370 + Radeon HD5650
+
+GNOME_LEGACY=\
+    x11/gnome-shell338 \
+    x11/gnome-desktop \
+    x11/gdm \
+    deskutils/gnome-maps \
+    editors/gnome-tweaks
+
+LIGHTWEIGHT_APPS=\
+    x11-fm/thunar \
+    graphics/gimp \
+    multimedia/mpv-light \
+    www/firefox-esr \
+    editors/mousepad
+
+install-packages:
+	pkg install -y ${GNOME_LEGACY} ${LIGHTWEIGHT_APPS}
+	
+# Disable heavy GNOME services
+	toggle off org.gnome.software
+	toggle off org.gnome.camera

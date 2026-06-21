@@ -1,0 +1,27 @@
+# Legacy FreeBSD Performance Tuning
+# Place in /usr/local/etc/rc.d/performance-tune
+
+#!/bin/sh
+
+# CPU scheduler for i3 M370 (2 cores)
+sysctl -w kern.sched.slice=12
+sysctl -w kern.sched.interact=100
+
+# Radeon HD5650 - reduce GPU overhead
+sysctl -w hw.drm.radeon_enable_semaphores=0
+sysctl -w hw.drm.radeon_enable_page_flip=0
+
+# HDD optimization (disable atime updates)
+tunefs -n disable /dev/ada0p2 2>/dev/null || true
+
+# Enable soft updates for UFS
+tunefs -n enable -j enable /dev/ada0p2 2>/dev/null || true
+
+# Reduce swappiness (more RAM usage)
+sysctl -w vm.swap_enabled=0
+
+# Network tuning
+sysctl -w net.inet.tcp.delayed_ack=0
+sysctl -w net.isr.maxthreads=2
+
+echo "Performance tuning applied"

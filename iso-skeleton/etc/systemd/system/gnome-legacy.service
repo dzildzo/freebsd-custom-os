@@ -1,0 +1,22 @@
+[Unit]
+Description=GNOME 50 on X11 (Legacy Mode)
+Documentation=https://github.com/legacy-freebsd
+After=graphical.target
+Requires=graphical.target
+
+[Service]
+Type=exec
+Environment=XDG_SESSION_TYPE=X11
+Environment=GDK_BACKEND=x11
+Environment=CLUTTER_BACKEND=x11
+ExecStartPre=/sbin/kldload radeonkms
+ExecStart=/usr/local/bin/gnome-session
+Restart=on-failure
+RestartSec=5
+
+# Fallback for i3 M370
+LimitNOFILE=4096
+
+[Install]
+WantedBy=graphical.target
+Alias=gnome-legacy.service

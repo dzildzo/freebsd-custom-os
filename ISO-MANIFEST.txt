@@ -1,0 +1,31 @@
+# FreeBSD Legacy Laptop - Complete ISO Manifest
+# Use with: xorriso -as mkisofs -b isolinux.bin ...
+
+# Required files for bootable ISO:
+
+[Paths]
+# Bootloader files
+boot/cdboot = freebsd-loader          # From FreeBSD ISO
+boot/kernel/kernel = custom-kernel    # Built with LEGACY-LAPTOP.conf
+boot/modules/radeonkms.ko = kmod   # Radeon driver
+boot/modules/drm.ko = kmod         # DRM core
+boot/modules/i915.ko = kmod        # Intel graphics (switchable)
+
+# Configuration
+etc/rc.conf = config             # Service configuration
+etc/fstab = config               # Filesystems
+boot/loader.conf = config         # Kernel modules
+
+# X11
+usr/local/etc/X11/xorg.conf.d/radeon-hd5650.conf = config
+
+# Services
+usr/local/bin/service-wrapper.sh = script
+usr/local/bin/start-gnome = script
+
+# Packages (after install)
+usr/local/sbin/gdm = binary
+usr/local/bin/gnome-session = binary
+
+# Optional: GNOME 50 X11 patches
+src/patches/mutter-x11-backend.patch = patch

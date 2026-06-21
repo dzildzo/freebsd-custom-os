@@ -1,0 +1,64 @@
+#!/bin/sh
+# GPU switcheroo - Auto switch between Intel/Radeon
+# Acer TravelMate B15P hybrid graphics (NetBSD-style vga switching)
+
+exec 2>&1
+
+VGA_INTEL="i915"
+VGA_RADEON="radeonkms"
+VGA_STATE="/var/run/gpu-state"
+
+# Detect which GPU to use based on load
+detect_gpu() {
+    # Check battery level
+    bat=$(sysctl -n hw.acpi.battery.percentage 2>/dev/null || echo 100)
+    
+    # Check temperature  
+    temp=$(sysctl -n hw.acpi.thermal.tz0.temperature 2>/dev/null | tr -d 'C' | cut -d. -f1 || echo 60)
+    
+    # Check power source
+    ac=$(sysctl -n hw.acpi.acline 2>/dev/null || echo 1)
+    
+    # Decision logic
+    if [ "$bat" -lt 30 ] || [ "$ac" -eq 0 ]; then
+        echo "intel"  # Battery + AC off = Intel
+    elif [ "$temp" -gt 75 ]; then
+        echo "intel"  # Hot = Intel
+    else
+        echo "radeon"  # Performance = Radeon
+    fi
+}
+
+switch_gpu() {
+    local target="$1"
+    local current=""
+    
+    [ -f "$VGA_STATE" ] && current=$(cat "$VGA_STATE")
+    
+    if [ "$target" != "$current" ]; then
+        echo "Switching GPU to $target..."
+        
+        # Unload current
+        if [ "$current" = "radeon" ]; then
+            kldunload radeonkms 2>/dev/null || true
+            pkill Xorg 2>/dev/null || true
+            sleep 2
+        fi
+        
+        # Load target
+        if [ "$target" = "radeon" ]; then
+            kldload radeonkms 2>/dev/null || true
+        else
+            kldload i915 2>/dev/null || true
+        fi
+        
+        echo "$target" > "$VGA_STATE"
+    fi
+}
+
+# Monitor loop
+while true; do
+    gpu=$(detect_gpu)
+    switch_gpu "$gpu"
+    sleep 60
+done

@@ -1,0 +1,12 @@
+#!/bin/sh
+# GDM runit service - optimized for Radeon HD5650
+# Load graphics before start
+
+# Load Radeon driver
+kldload radeonkms 2>/dev/null || true
+
+# Set X11 environment
+export XDG_SESSION_TYPE=x11
+export GDK_BACKEND=x11
+
+exec /usr/local/sbin/gdm --no-console

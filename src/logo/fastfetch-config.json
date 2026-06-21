@@ -1,0 +1,39 @@
+{
+  "CustomLogo": {
+    "source": "none",
+    "key": "separator",
+    "value": " • "
+  },
+  "Colors": [4, 4, 4, 4, 4],
+  "Separator": " • ",
+  "Logo": "\n        ╔═══════════════════════════════════╗\n        ║   ██╗   ██╗███████╗██╗██╗   ██╗   ║\n        ║   ██║   ██║██╔════╝██║██║   ██║   ║\n        ║   ██║   ██║███████╗██║██║   ██║   ║\n        ║   ╚██╗ ██╔╝╚════██║██║██║   ██║   ║\n        ║    ╚████╔╝ ███████║██║╚██████╔╝   ║\n        ║     ╚═══╝  ╚══════╝╚═╝ ╚═════╝    ║\n        ║                                   ║\n        ║  Legacy Edition (Blue)              ║\n        ║  Acer TravelMate B15P               ║\n        ╚═══════════════════════════════════╝\n",
+  "Separator": " • ",
+  "Modules": [
+    {
+      "type": "OS",
+      "style": "Featured",
+      "key": "OS",
+      "value": "FreeBSD 14.x"
+    },
+    {
+      "type": "Kernel",
+      "key": "Kernel",
+      "value": "LEGACY-LAPTOP"
+    },
+    {
+      "type": "CPU",
+      "key": "CPU",
+      "value": "Intel Core i3 M370"
+    },
+    {
+      "type": "GPU",
+      "key": "GPU",
+      "value": "ATI Radeon HD5650"
+    },
+    {
+      "type": "DE",
+      "key": "Desktop",
+      "value": "GNOME 50 (X11)"
+    }
+  ]
+}

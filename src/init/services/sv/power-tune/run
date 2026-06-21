@@ -1,0 +1,43 @@
+#!/bin/sh
+# Power tuning daemon - NetBSD style thermal management
+# Optimized for Acer TravelMate with i3 M370 + Radeon HD5650
+
+exec 2>&1
+
+# Thermal thresholds (NetBSD style)
+CPU_MAX_FREQ=25000
+CPU_MIN_FREQ=17000
+TEMP_WARN=75
+TEMP_CRIT=85
+
+# Get CPU temperature (FreeBSD hw.acpi.thermal)
+get_temp() {
+    sysctl -n hw.acpi.thermal.tz0.temperature 2>/dev/null | tr -d 'C' | cut -d. -f1
+}
+
+# Get CPU frequency
+get_freq() {
+    sysctl -n dev.cpu.0.freq 2>/dev/null
+}
+
+# Set frequency
+set_freq() {
+    sysctl -w dev.cpu.0.freq="$1" 2>/dev/null
+}
+
+# Main tuning loop
+while true; do
+    temp=$(get_temp)
+    
+    if [ -n "$temp" ]; then
+        if [ "$temp" -gt "$TEMP_CRIT" ]; then
+            set_freq $CPU_MIN_FREQ  # Throttle aggressively
+        elif [ "$temp" -gt "$TEMP_WARN" ]; then
+            set_freq 20000  # Medium performance
+        else
+            set_freq $CPU_MAX_FREQ  # Full performance
+        fi
+    fi
+    
+    sleep 30
+done

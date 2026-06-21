@@ -1,0 +1,16 @@
+[Unit]
+Description=Wine-Proton Gaming Service
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=WINEPREFIX=/root/.wine
+Environment=STEAM_COMPAT_DATA_PATH=/root/.steam
+Environment=PROTON_USE_WINED3D=1
+Environment=WINE_DISABLE_KERNEL_WRITEWATCH=1
+ExecStart=/usr/local/bin/wine-server --persistent
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

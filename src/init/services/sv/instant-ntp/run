@@ -1,0 +1,25 @@
+#!/bin/sh
+# Instant NTP - Fast time sync for gaming
+# BSD-style but optimized
+
+NTP_SERVER="pool.ntp.org"
+NTP_SYNC_INTERVAL=300  # 5 minutes
+
+sync_time() {
+    # FreeBSD ntpdate equivalent
+    if command -v ntpdate >/dev/null; then
+        ntpdate -s -b "$NTP_SERVER" 2>/dev/null || true
+    else
+        # Fallback: use rdate
+        rdate -s "$NTP_SERVER" 2>/dev/null || true
+    fi
+}
+
+# Initial sync
+sync_time
+
+# Keep time accurate
+while true; do
+    sleep $NTP_SYNC_INTERVAL
+    sync_time
+done

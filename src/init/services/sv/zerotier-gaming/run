@@ -1,0 +1,18 @@
+#!/bin/sh
+# ZeroTier gaming network - Low latency VPN for multiplayer
+# FreeBSD optimized, NetBSD integrated
+
+exec 2>&1
+
+ZT_HOME="/var/lib/zerotier"
+ZT_BIN="/usr/local/bin/zerotier-one"
+
+mkdir -p "$ZT_HOME"
+
+# Start ZeroTier if installed
+if [ -x "$ZT_BIN" ]; then
+    $ZT_BIN -d "$ZT_HOME" -p 9999 2>&1 &
+fi
+
+# Keep alive
+exec sleep infinity

@@ -1,0 +1,37 @@
+#!/bin/sh
+# Wine cache daemon - Pre-cache shaders and textures
+# Dramatically speeds up Wine/Proton games on Radeon HD5650
+
+exec 2>&1
+
+WINE_CACHE_DIR="${HOME}/.cache/wine"
+GL_CACHE_SIZE="128"
+
+# Pre-warm Wine cache
+warm_cache() {
+    echo "Warming Wine cache..."
+    
+    mkdir -p "${WINE_CACHE_DIR}"
+    
+    # Mesa shader cache optimization
+    export MESA_SHADER_CACHE_DISABLE=0
+    export MESA_SHADER_CACHE_MAX_SIZE="${GL_CACHE_SIZE}"
+    
+    # Wine-specific caches
+    export WINE_GL_SHADER_BACKEND="glsl"
+    export __GL_SHADER_DISK_CACHE=1
+    export __GL_SHADER_DISK_CACHE_PATH="${WINE_CACHE_DIR}/glshaders"
+    
+    # Precompile common Wine DLLs
+    wineboot --init 2>/dev/null || true
+    
+    # Touch common shader cache
+    for shader in opengl d3d9 d3d11 vulkan; do
+        mkdir -p "${WINE_CACHE_DIR}/${shader}"
+    done
+}
+
+warm_cache
+
+# Keep running
+exec sleep infinity

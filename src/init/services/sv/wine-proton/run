@@ -1,0 +1,28 @@
+#!/bin/sh
+# Wine-Proton service for runit
+# Optimized for FreeBSD with Radeon HD5650
+
+exec 2>&1
+
+# Environment for Wine/Proton
+export WINEPREFIX="${HOME}/.wine"
+export STEAM_COMPAT_DATA_PATH="${HOME}/.steam"
+export PATH="/usr/local/bin:/usr/local/games:${PATH}"
+export LD_LIBRARY_PATH="/usr/local/lib:/compat/linux/usr/lib:${LD_LIBRARY_PATH}"
+
+# Proton-specific optimizations
+export PROTON_USE_WINED3D=1
+export PROTON_NO_ESYNC=0
+export PROTON_NO_FSYNC=0
+export WINE_DISABLE_KERNEL_WRITEWATCH=1
+
+# Wait for X11
+while [ ! -S "/tmp/.X11-unix/X0" ]; do
+    sleep 1
+done
+
+# Start wine server for faster launches
+wine-server --persistent &
+
+# Keep service alive
+exec sleep infinity

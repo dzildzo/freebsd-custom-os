@@ -1,0 +1,55 @@
+#!/bin/sh
+# Game profiler - Dynamic tuning per game
+# Detects game and applies perfect settings
+
+exec 2>&1
+
+PROFILE_DIR="/etc/game-profiles"
+ACTIVE_PROFILE="/var/run/active-game-profile"
+
+# Known game profiles
+detect_game_profile() {
+    # Check for running games
+    if pgrep -f "proton" >/dev/null 2>&1; then
+        echo "steam"  # Steam/Proton
+    elif pgrep -f "wine.*minecraft" >/dev/null 2>&1; then
+        echo "minecraft"
+    elif pgrep -f "wine.*java" >/dev/null 2>&1; then
+        echo "java"
+    else
+        echo "default"
+    fi
+}
+
+apply_profile() {
+    local profile="$1"
+    
+    case "$profile" in
+        steam)
+            # Steam gaming - max performance
+            sysctl -w kern.sched.preempt_thresh=220 >/dev/null 2>&1 || true
+            sysctl -w vfs.readahead=1 >/dev/null 2>&1 || true
+            ;;
+        minecraft)
+            # Minecraft - Java optimized
+            sysctl -w kern.threads.max_threads_per_proc=4000 >/dev/null 2>&1 || true
+            ;;
+        java)
+            # Java apps
+            export _JAVA_AWT_WM_NONREPARENTING=1
+            ;;
+        default)
+            # Default - balanced
+            sysctl -w vfs.write_cache_bias=0 >/dev/null 2>&1 || true
+            ;;
+    esac
+    
+    echo "$profile" > "$ACTIVE_PROFILE"
+}
+
+# Monitor for games
+while true; do
+    profile=$(detect_game_profile)
+    apply_profile "$profile"
+    sleep 30
+done

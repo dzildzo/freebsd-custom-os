@@ -1,0 +1,10 @@
+--- meson.build.orig
++++ meson.build
+@@ -120,7 +120,7 @@
+ wayland_dep = dependency('wayland-server', version: '>= 1.20.0', required: get_option('wayland'))
+ wayland_protocols = dependency('wayland-protocols', required: wayland_dep.found())
+ 
+-if wayland_dep.found() and wayland_protocols.found()
++# Force X11 support even with Wayland available
+ if get_option('x11')
+   xwayland_dep = dependency('xwayland', required: false)

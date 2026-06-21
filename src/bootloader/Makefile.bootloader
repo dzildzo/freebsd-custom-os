@@ -1,0 +1,26 @@
+.PHONY: all clean
+
+CC = gcc
+AS = nasm
+CFLAGS = -ffreestanding -O2 -nostdlib -m32
+ASFLAGS = -f bin
+
+BOOTLOADER_SIZE = 512
+STAGE1_OFFSET = 0
+STAGE2_OFFSET = 0x200
+
+all: bootloader.bin
+
+bootloader.bin: stage1.bin stage2.bin
+    cat stage1.bin stage2.bin > $@
+    dd if=/dev/zero bs=1 count=$$(($(BOOTLOADER_SIZE) - $$(stat -c%s $@))) >> $@ 2>/dev/null || true
+
+stage1.bin: stage1.asm
+    $(AS) $(ASFLAGS) $< -o $@
+
+stage2.bin: stage2.c
+    $(CC) $(CFLAGS) -c $< -o stage2.o
+    ld -shared -o $@ stage2.o
+
+clean:
+    rm -f *.bin *.o

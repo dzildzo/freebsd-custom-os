@@ -1,0 +1,4 @@
+#!/bin/sh
+# GPU switch service stop
+pkill -f "gpu-switch" 2>/dev/null || true
+exit 0

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stop game profiler
+pkill -f "game-profiler" 2>/dev/null || true
+exit 0

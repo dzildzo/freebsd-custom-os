@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stop ZeroTier gaming
+pkill -f "zerotier-one" 2>/dev/null || true
+exit 0

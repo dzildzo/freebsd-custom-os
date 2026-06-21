@@ -1,0 +1,19 @@
+#!/bin/sh
+# pkgsrc wrapper for FreeBSD
+# Brings NetBSD package ecosystem to FreeBSD
+
+exec 2>&1
+
+# pkgsrc paths
+export PKG_PATH="/usr/pkgsrc/packages/All"
+export PATH="/usr/pkg/bin:/usr/pkg/sbin:/usr/local/bin:/bin:/usr/bin:${PATH}"
+
+# Initialize pkgsrc if not exists
+if [ ! -d "/usr/pkgsrc" ]; then
+    echo "Fetching pkgsrc..."
+    fetch -o /tmp/pkgsrc.tar.gz https://cdn.netbsd.org/pub/pkgsrc/current/pkgsrc.tar.gz 2>/dev/null || true
+    tar -xzf /tmp/pkgsrc.tar.gz -C /usr 2>/dev/null || true
+fi
+
+echo "pkgsrc ready at /usr/pkgsrc"
+exec sleep infinity

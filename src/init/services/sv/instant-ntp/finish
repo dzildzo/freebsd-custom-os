@@ -1,0 +1,4 @@
+#!/bin/sh
+# Stop instant-ntp
+pkill -f "instant-ntp" 2>/dev/null || true
+exit 0

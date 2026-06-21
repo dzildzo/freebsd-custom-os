@@ -1,0 +1,4 @@
+#!/bin/sh
+# Wine cache stop
+pkill -f "wine-cache" 2>/dev/null || true
+exit 0

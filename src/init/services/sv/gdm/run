@@ -1,0 +1,14 @@
+#!/bin/sh
+# GDM runit service
+# Optimized for Radeon HD5650 + i3 M370
+
+# Environment
+export LD_LIBRARY_PATH="/usr/local/lib"
+export PATH="/usr/local/bin:/usr/bin:/bin"
+
+# Wait for graphics
+sleep 1
+kldload radeonkms 2>/dev/null || true
+
+# Start GDM
+exec /usr/local/sbin/gdm --no-console

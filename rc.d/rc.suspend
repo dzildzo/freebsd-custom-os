@@ -1,0 +1,27 @@
+#!/bin/sh
+# rc.suspend - NetBSD-style suspend handler
+# Called by devd or apmd
+
+exec 2>&1
+
+case "${1:-}" in
+    suspend)
+        logger "Suspending system (NetBSD style)..."
+        # Stop X11
+        pkill Xorg 2>/dev/null || true
+        # Sync disks
+        sync
+        # Suspend
+        acpioff -s 3 2>/dev/null || true
+        ;;
+    resume)
+        logger "Resuming system..."
+        # Reload Radeon driver
+        kldunload radeonkms 2>/dev/null || true
+        kldload radeonkms 2>/dev/null || true
+        # Restart services
+        /usr/local/bin/svscan-supervisor.sh restart 2>/dev/null || true
+        ;;
+esac
+
+exit 0

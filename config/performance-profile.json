@@ -1,0 +1,44 @@
+{
+    "kernel": {
+        "modules": ["radeonkms", "drm", "linux", "aesni", "geom_mirror"],
+        "hz": 100,
+        "scheduler": "4BSD",
+        "security": "securelevel=2"
+    },
+    "sysctl": {
+        "net.inet.tcp.sendbuf_max": 2097152,
+        "net.inet.tcp.recvbuf_max": 2097152,
+        "kern.ipc.shmmax": 134217728,
+        "kern.sched.preempt_thresh": 220,
+        "vfs.readahead": 1
+    },
+    "services": {
+        "runit": {
+            "enabled": ["dbus", "gdm", "wine-proton", "power-tune", "pkgsrc"],
+            "log_dir": "/var/log/services",
+            "supervisor": true
+        },
+        "wine-proton": {
+            "use_wined3d": true,
+            "disable_write_watch": true,
+            "persistent_server": true
+        }
+    },
+    "graphics": {
+        "driver": "radeon",
+        "acceleration": "EXA",
+        "resolution": "1366x768",
+        "optimizations": {
+            "page_flip": false,
+            "semaphores": false,
+            "async_vm": true
+        }
+    },
+    "power": {
+        "cpu_freq_max": 25000,
+        "cpu_freq_min": 17000,
+        "temp_warning": 75,
+        "temp_critical": 85,
+        "suspend_script": "/usr/local/etc/rc.d/rc.suspend"
+    }
+}

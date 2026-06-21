@@ -1,0 +1,21 @@
+--- mutter/src/meson.build.orig
++++ mutter/src/meson.build
+@@ -45,8 +45,12 @@
+ if get_option('wayland')
+   wayland_backend = executable('mutter-wayland',
+     libmutter_wayland_sources + [ libmutter_sources ],
+     dependencies: [ wayland_deps, xwayland_deps ])
+ endif
+ 
++# Force X11 backend for legacy hardware
+ if get_option('x11') or get_option('force_x11')
+   wayland_backend = executable('mutter-x11',
+-    libmutter_x11_sources + [ libmutter_sources ],
++    libmutter_sources,
++    # Include X11 sources even in Wayland mode
++    c_args: ['-DMUTTER_FORCE_X11_BACKEND=1'],
+     dependencies: [ x11_deps ])
+ endif
+ 
++# Compatibility config for FreeBSD
++config_h.set_quoted('MUTTER_FORCE_X11_BACKEND', '1')

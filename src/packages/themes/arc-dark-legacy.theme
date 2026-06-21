@@ -1,0 +1,23 @@
+# Arc-Dark theme optimized for Radeon HD5650
+# Reduced animations, faster rendering
+
+[Desktop Entry]
+Type=Application
+Name=Arc-Dark Legacy
+Comment=Arc theme optimized for legacy hardware
+
+[Settings]
+gtk-theme-name = Arc-Dark
+gtk-icon-theme-name = Adwaita
+gtk-font-name = Cantarell 11
+gtk-cursor-theme-name = Adwaita
+
+[XFWM4]
+window-manager-theme = Arc-Dark
+
+[Metacity]
+theme = Arc-Dark
+
+[GNOME]
+gtk-enable-animations = false
+gtk-primary-button-warps-slider = false

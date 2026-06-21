@@ -1,0 +1,15 @@
+[Unit]
+Description=Graphical Interface - Optimized for Laptop
+Documentation=man:gnome(1)
+Requires=multi-user.target
+After=multi-user.target
+Conflicts=rescue.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=graphical.target
+Also=display-manager.service
+Also=dbus.service
